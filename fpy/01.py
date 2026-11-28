@@ -40,15 +40,9 @@ final = my_curry(first_step)("Hello")(",")("!")
 assert final("Petya") == "Hello,!Petya"
 
 
-def final_step_curry(f):
-    def inner(*prev_args):
-        if len(prev_args) == f.__code__.co_argcount:
-            return f(prev_args[0], prev_args[1] + " ", prev_args[3], prev_args[2])
-
-        return lambda *next_args: inner(*prev_args, *next_args)
-
-    return inner
-
-
-final = final_step_curry(first_step)("Hello")(",")("!")
+final = my_curry(
+    lambda greeting, delimiter, exclamation, name: first_step(
+        greeting, delimiter + " ", name, exclamation
+    )
+)("Hello")(",")("!")
 assert final("Petya") == "Hello, Petya!"
