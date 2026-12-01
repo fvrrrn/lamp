@@ -5,3 +5,8 @@ requires-python = ">=3.12"
 dependencies = [
     "pymonad>=2.4.0",
 ]
+
+[dependency-groups]
+dev = [
+    "ipython>=9.19.1",
+]
