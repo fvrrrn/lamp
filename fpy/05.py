@@ -55,3 +55,11 @@ program = increment() >> (
 )
 
 print(program.run(0))
+
+
+def add_one(value: int) -> MyState[int, int]:
+    return MyState(lambda counter: (value + 1, counter + 1))
+
+
+program = MyState.pure(10) >> add_one >> add_one
+print(program.run(0))
